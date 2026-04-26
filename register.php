@@ -2,6 +2,10 @@
 
 include 'connect.php';
 
+// Your index.php form button has this name:
+// <input type="submit" class="btn" value="Sign Up" name="signup" > (index.php:63)
+// Notice the name is "signup", but in your PHP code you are checking for "signUp" (with a capital U).
+// This means that your handlers are never reached because the condition is never true. 
 if(isset($_POST['signUp'])){
     $givenName=$_POST['gName'];
     $familyName=$_POST['fName'];
@@ -28,6 +32,11 @@ if(isset($_POST['signUp'])){
 
 }
 
+
+// Likewise, down here:
+// <input type="submit" class="btn" value="Sign In" name="signin" > (index.php:106)
+// The name is "signin", but you are checking for "signIn" (with a capital I).
+// This means that this handler is also never reached.
 if(isset($_POST['signIn'])){
    $email=$_POST['email'];
    $password=$_POST['password'];
